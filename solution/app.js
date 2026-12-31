@@ -171,6 +171,9 @@
     });
     var bpts = m.nav.map(function (v, i) { return X(i).toFixed(1) + "," + Y(v * 100).toFixed(1); });
     s += '<polyline class="nav-bench" points="' + bpts.join(" ") + '" fill="none" stroke="#e6f1fb" stroke-width="2" stroke-dasharray="6 4"/>';
+    for (var z = 0; z < m.nav.length; z++) {
+      s += '<circle class="nav-dot" data-idx="' + z + '" data-date="' + m.dates[z] + '" cx="' + X(z).toFixed(1) + '" cy="' + Y(m.nav[z] * 100).toFixed(1) + '" r="7" fill="transparent"/>';
+    }
     for (var k = 0; k <= 4; k++) {
       var idx = Math.round((m.dates.length - 1) * k / 4);
       s += '<text x="' + X(idx).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" fill="#8aa0b8">' + m.dates[idx].slice(5) + '</text>';
@@ -210,10 +213,16 @@
 
   // ---------- state / render ----------
   var q = new URLSearchParams(location.search);
-  var S = { win: 60, code: "ALL" };
+  var S = { win: 60, code: "ALL", sort: { key: "change", dir: -1 } };
+  var SORT_LABEL = { close: "期末价", change: "涨跌幅", vol: "年化波动", mdd: "最大回撤", sharpe: "夏普" };
   if (q.get("win") && ["30", "60", "120", "ALL"].indexOf(q.get("win")) >= 0) S.win = q.get("win") === "ALL" ? NDAY : parseInt(q.get("win"), 10);
   if (q.get("code") && CODES.indexOf(q.get("code")) >= 0) S.code = q.get("code");
   var LAST = null;
+
+  function sortList(list) {
+    var k = S.sort.key, d = S.sort.dir;
+    return list.slice().sort(function (a, b) { return (a[k] - b[k]) * d || (a.code < b.code ? -1 : 1); });
+  }
 
   function exportCsv() {
     var m = LAST, lines = ["metric,value"];
@@ -249,7 +258,14 @@
     $("chart-nav").innerHTML = chartNav(m);
     $("chart-dd").innerHTML = chartDrawdown(m);
     $("chart-bars").innerHTML = chartBars(m.list.slice().sort(function (a, b) { return b.change - a.change; }));
-    var sorted = m.list.slice().sort(function (a, b) { return b.change - a.change; });
+    var sorted = sortList(m.list);
+    $("tickerTitle").textContent = "六标的收益风险表（按" + SORT_LABEL[S.sort.key] + (S.sort.dir < 0 ? "降序" : "升序") + "）";
+    Array.prototype.forEach.call(document.querySelectorAll("#tickerTable thead th"), function (th) {
+      var k = th.getAttribute("data-sort");
+      if (!k) return;
+      if (k === S.sort.key) th.setAttribute("aria-sort", S.sort.dir < 0 ? "descending" : "ascending");
+      else th.removeAttribute("aria-sort");
+    });
     $("tickerRows").innerHTML = sorted.map(function (x, i) {
       return '<tr data-code="' + x.code + '"><td>' + (i + 1) + '</td><td>' + x.code + ' ' + esc(x.name) + '</td><td>' + esc(x.sector) +
         '</td><td class="num">' + x.close.toFixed(2) + '</td><td class="num" style="color:' + (x.change >= 0 ? "#ef4b4b" : "#28b47a") + '">' + pct(x.change) +
@@ -299,6 +315,32 @@
     var tr = e.target.closest("tr[data-code]");
     if (tr) setState({ code: tr.getAttribute("data-code") });
   });
+  document.querySelector("#tickerTable thead").addEventListener("click", function (e) {
+    var th = e.target.closest("th[data-sort]");
+    if (!th) return;
+    var k = th.getAttribute("data-sort");
+    S.sort = S.sort.key === k ? { key: k, dir: -S.sort.dir } : { key: k, dir: -1 };
+    render();
+    window.__app.lastSort = { key: S.sort.key, dir: S.sort.dir };
+  });
+  function navInfo(idx) {
+    var m = LAST;
+    if (!m || idx < 0 || idx >= m.nav.length) return "";
+    var v = m.nav[idx], prev = idx > 0 ? m.nav[idx - 1] : v;
+    var txt = m.dates[idx] + " · 等权净值 " + (v * 100).toFixed(2) + " · 当日 " + pct((v / prev - 1) * 100) +
+      " · 区间累计 " + pct((v - 1) * 100);
+    $("navHint").textContent = txt;
+    window.__app.lastNav = { idx: idx, date: m.dates[idx], nav: v };
+    return txt;
+  }
+  $("chart-nav").addEventListener("mousemove", function (e) {
+    var el = e.target.closest(".nav-dot");
+    if (el) navInfo(parseInt(el.getAttribute("data-idx"), 10));
+  });
+  $("chart-nav").addEventListener("click", function (e) {
+    var el = e.target.closest(".nav-dot");
+    if (el) navInfo(parseInt(el.getAttribute("data-idx"), 10));
+  });
   window.addEventListener("keydown", function (e) {
     if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
     var wins = [30, 60, 120, 250], i = wins.indexOf(S.win);
@@ -308,7 +350,8 @@
   window.__app = {
     DAYS: DAYS, CODES: CODES, state: function () { return { win: S.win, code: S.code }; }, setState: setState,
     metrics: metrics, stats: stats, sliceOf: sliceOf, ma: ma, candleInfo: candleInfo, exportCsv: exportCsv,
-    lastCandle: null, lastCsv: "", lastCsvRows: 0, ready: true
+    navInfo: navInfo, sortState: function () { return { key: S.sort.key, dir: S.sort.dir }; },
+    lastCandle: null, lastNav: null, lastSort: null, lastCsv: "", lastCsvRows: 0, ready: true
   };
   render();
 })();

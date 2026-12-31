@@ -32,7 +32,7 @@
 
 | 项 | 结果 |
 |---|---|
-| `python tools/verify.py` | ALL CHECKS PASSED (68/68) |
+| `python tools/verify.py` | ALL CHECKS PASSED (72/72) |
 | 8 个筛选状态 KPI 与 Python 独立复算 | 差 ≤ 1e-6；净值序列逐点差 ≤ 1e-9 |
 | 稳定性 | 28 个窗口 × 标的组合全有限 |
 | 确定性截图 | 两次加载 1440×900 SHA-256 一致（见 `verification-evidence.json`） |
@@ -43,12 +43,7 @@
 - K 线用价格两位小数直接算，成交量柱按窗口内最大量归一，不把 250 天全铺在一屏——默认 60 日可读，想看全貌用 250 日。
 - 组合指标在等权净值序列上算，不把 6 个标的的成交额与单标的收盘价混算；表格与 K 线图因此分工明确。
 - 蜡烛支持悬停/点击读数，点击表格行切换标的，`←/→` 切换窗口；所有读数都来自同一份 CSV，不额外缓存计算结果。
-
-## 几个取舍
-
-- K 线用价格两位小数直接算，成交量柱按窗口内最大量归一，不把 250 天全铺在一屏——默认 60 日可读，想看全貌用 250 日。
-- 组合指标在等权净值序列上算，不把 6 个标的的成交额与单标的收盘价混算；表格与 K 线图因此分工明确。
-- 蜡烛支持悬停/点击读数，点击表格行切换标的，`←/→` 切换窗口；所有读数都来自同一份 CSV，不额外缓存计算结果。
+- 表格按列排序只改行序，不改 KPI 与图表口径；净值图悬停/点击圆点读出当日等权净值、当日涨跌与区间累计，数据同样取自 `metrics()` 的同一份净值序列。
 
 ## 说明
 
@@ -68,4 +63,4 @@ MIT。合成数据，无真实证券行情。详见 `PROVENANCE.md`。
 
 ---
 
-**English.** A zero-dependency market-review dashboard for six fictional tickers over 250 trading days (1,500 OHLCV rows). Filters by window (30/60/120/all) and ticker (equal-weight portfolio or single name); six KPI cards (close, change, annualised volatility, max drawdown, turnover, Sharpe), hand-written inline SVG candlesticks with MA5/MA20 and volume (red up / green down per Chinese market convention), normalised net-value curves, an underwater drawdown chart, a change bar chart, a six-row risk/return table and CSV export. `tools/verify.py` recomputes every metric independently from the raw CSV and checks the live page in headless Chromium. All data is synthetic (seed 20261231); MIT.
+**English.** A zero-dependency market-review dashboard for six fictional tickers over 250 trading days (1,500 OHLCV rows). Filters by window (30/60/120/all) and ticker (equal-weight portfolio or single name); six KPI cards (close, change, annualised volatility, max drawdown, turnover, Sharpe), hand-written inline SVG candlesticks with MA5/MA20 and volume (red up / green down per Chinese market convention), normalised net-value curves, an underwater drawdown chart, a change bar chart, a six-row risk/return table (sortable headers with aria-sort) and CSV export; the net-value chart has hover/click readouts for any date. `tools/verify.py` recomputes every metric independently from the raw CSV and checks the live page in headless Chromium. All data is synthetic (seed 20261231); MIT.

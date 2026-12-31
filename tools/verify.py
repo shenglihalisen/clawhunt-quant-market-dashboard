@@ -385,6 +385,33 @@ def main():
         check("ArrowLeft returns the window 120 -> 60", b.ev("window.__app.state().win") == 60)
         ok_st = b.ev("(function(){var ws=[30,60,120,250],cs=['ALL','SLK','HYN','YFY','BCZ','QYS','JGS'];for(var i=0;i<ws.length;i++)for(var j=0;j<cs.length;j++){var m=window.__app.metrics(ws[i],cs[j]);if(!isFinite(m.close)||!isFinite(m.vol)||!isFinite(m.mdd)||!isFinite(m.sharpe))return false;}return true;})()")
         check("stability: 28 window x code combos finite", ok_st is True)
+
+        # ---- round-3 additions: sortable table + nav readout ----
+        b.go(base)
+        st0 = b.ev("window.__app.sortState()")
+        aria0 = b.ev("document.querySelector('#tickerTable th[data-sort=\"change\"]').getAttribute('aria-sort')")
+        check("table headers expose data-sort and aria-sort starts on change desc",
+              b.ev("document.querySelectorAll('#tickerTable th[data-sort]').length") == 5
+              and st0 == {"key": "change", "dir": -1} and aria0 == "descending", (st0, aria0))
+        b.ev("document.querySelector('#tickerTable th[data-sort=\"vol\"]').click()")
+        first_desc = b.ev("(function(){var m=window.__app.metrics(60,'ALL').list.slice().sort(function(a,b){return b.vol-a.vol});return [document.querySelector('#tickerRows tr').getAttribute('data-code'), m[0].code];})()")
+        b.ev("document.querySelector('#tickerTable th[data-sort=\"vol\"]').click()")
+        first_asc = b.ev("(function(){var m=window.__app.metrics(60,'ALL').list.slice().sort(function(a,b){return a.vol-b.vol});return [document.querySelector('#tickerRows tr').getAttribute('data-code'), m[0].code];})()")
+        check("clicking 年化波动 sorts desc then asc (aria-sort follows)",
+              first_desc[0] == first_desc[1] and first_asc[0] == first_asc[1] and first_desc[0] != first_asc[0]
+              and b.ev("document.querySelector('#tickerTable th[data-sort=\"vol\"]').getAttribute('aria-sort')") == "ascending",
+              (first_desc, first_asc))
+        info_nav = b.ev("window.__app.navInfo(10)")
+        parity = b.ev("(function(){var m=window.__app.metrics(60,'ALL');return Math.abs(window.__app.lastNav.nav-m.nav[10]);})()")
+        check("navInfo(10) shows portfolio nav for that date and updates lastNav",
+              isinstance(info_nav, str) and "等权净值" in info_nav and b.ev("window.__app.lastNav.idx") == 10
+              and b.ev("window.__app.lastNav.date") == b.ev("window.__app.metrics(60,'ALL').dates[10]")
+              and parity < 1e-9, info_nav)
+        dot_date = b.ev("window.__app.metrics(60,'ALL').dates[12]")
+        clicked_nav = b.ev("(function(){var c=document.querySelector('.nav-dot[data-idx=\"12\"]');c.dispatchEvent(new MouseEvent('click',{bubbles:true}));return window.__app.lastNav.idx;})()")
+        check("clicking a nav dot updates navHint and lastNav",
+              clicked_nav == 12 and dot_date in (b.ev("document.getElementById('navHint').textContent") or "")
+              and b.ev("document.querySelectorAll('.nav-dot').length") == 60, clicked_nav)
     finally:
         b.close(); srv.shutdown(); shutil.rmtree(tmp, ignore_errors=True)
 

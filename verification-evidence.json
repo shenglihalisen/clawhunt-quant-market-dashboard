@@ -1,7 +1,7 @@
 {
  "task": "quant-market-dashboard",
- "checks_total": 68,
- "passed": 68,
+ "checks_total": 72,
+ "passed": 72,
  "all_passed": true,
  "checks": [
   {
@@ -343,6 +343,26 @@
    "name": "stability: 28 window x code combos finite",
    "ok": true,
    "detail": ""
+  },
+  {
+   "name": "table headers expose data-sort and aria-sort starts on change desc",
+   "ok": true,
+   "detail": "({'key': 'change', 'dir': -1}, 'descending')"
+  },
+  {
+   "name": "clicking 年化波动 sorts desc then asc (aria-sort follows)",
+   "ok": true,
+   "detail": "(['JGS', 'JGS'], ['QYS', 'QYS'])"
+  },
+  {
+   "name": "navInfo(10) shows portfolio nav for that date and updates lastNav",
+   "ok": true,
+   "detail": "2025-10-09 · 等权净值 101.74 · 当日 +0.85% · 区间累计 +1.74%"
+  },
+  {
+   "name": "clicking a nav dot updates navHint and lastNav",
+   "ok": true,
+   "detail": "12"
   }
  ],
  "reference_similarity": 1.0,

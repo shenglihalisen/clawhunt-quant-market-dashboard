@@ -61,10 +61,10 @@
 </section>
 
 <section class="panel table-panel">
-  <div class="panel-head"><h2>六标的收益风险表（按涨跌幅降序）</h2><span class="hint">合成脱敏行情 · 非真实证券</span></div>
+  <div class="panel-head"><h2 id="tickerTitle">六标的收益风险表（按涨跌幅降序）</h2><span class="hint">合成脱敏行情 · 非真实证券</span></div>
   <div class="table-wrap">
     <table id="tickerTable">
-      <thead><tr><th>#</th><th>标的</th><th>行业</th><th class="num">期末价</th><th class="num">涨跌幅</th><th class="num">年化波动</th><th class="num">最大回撤</th><th class="num">夏普</th></tr></thead>
+      <thead><tr><th>#</th><th>标的</th><th>行业</th><th class="num" data-sort="close">期末价</th><th class="num" data-sort="change">涨跌幅</th><th class="num" data-sort="vol">年化波动</th><th class="num" data-sort="mdd">最大回撤</th><th class="num" data-sort="sharpe">夏普</th></tr></thead>
       <tbody id="tickerRows"></tbody>
     </table>
   </div>

@@ -15,7 +15,7 @@
 ## 一键复验
 
 ```bash
-python tools/verify.py    # 末行 ALL CHECKS PASSED (68/68)
+python tools/verify.py    # 末行 ALL CHECKS PASSED (72/72)
 ```
 
 ## 内容深度（可核对的事实）
@@ -24,6 +24,7 @@ python tools/verify.py    # 末行 ALL CHECKS PASSED (68/68)
 - 年化波动率（`std(ln 收益) × √252`）、最大回撤（峰值到谷值）、夏普（无风险利率 2%）均从日表计算，无硬编码
 - 4 张手写内联 SVG：K 线蜡烛 + MA5/MA20 + 成交量（红涨绿跌）、6 标的归一化净值 + 等权基准、回撤水下、涨跌幅横条
 - 28 个窗口 × 标的组合稳定性扫描；CSV 导出 6 项指标 + 6 标的明细
+- 表头 5 列可点击排序（`aria-sort` 同步）；净值图每个交易日一个圆点，悬停/点击读出当日净值与涨跌
 
 ## 已知边界
 
