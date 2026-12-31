@@ -1,7 +1,7 @@
 {
  "task": "quant-market-dashboard",
- "checks_total": 62,
- "passed": 62,
+ "checks_total": 68,
+ "passed": 68,
  "all_passed": true,
  "checks": [
   {
@@ -242,7 +242,7 @@
   {
    "name": "deterministic render: two loads share SHA-256",
    "ok": true,
-   "detail": "('6d6b5c7d12bea2c7', '6d6b5c7d12bea2c7')"
+   "detail": "('515bdaf5bad39341', '515bdaf5bad39341')"
   },
   {
    "name": "reference.png similarity >= 0.99",
@@ -310,13 +310,43 @@
    "detail": ""
   },
   {
+   "name": "candle chart has legend and high/low annotations",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "candles expose data-idx and data-date",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "candleInfo(10) shows OHLCV and updates lastCandle",
+   "ok": true,
+   "detail": "2025-10-09 · SLK  开 61.95 / 高 62.21 / 低 61.56 / 收 61.71 · 量 227,518 · 涨跌 -0.39%"
+  },
+  {
+   "name": "clicking a table row switches the selected ticker",
+   "ok": true,
+   "detail": "JGS"
+  },
+  {
+   "name": "ArrowRight advances the window 60 -> 120",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ArrowLeft returns the window 120 -> 60",
+   "ok": true,
+   "detail": ""
+  },
+  {
    "name": "stability: 28 window x code combos finite",
    "ok": true,
    "detail": ""
   }
  ],
  "reference_similarity": 1.0,
- "determinism_sha256": "6d6b5c7d12bea2c78ff115cacb48ff59ee2273a09dc56f614c64722f0e3ba548",
+ "determinism_sha256": "515bdaf5bad39341c9c8e07d539ebc7792384016c38a9b63d7cf424f42310c46",
  "headline": {
   "close": 0.8835918356447672,
   "change": -11.640816435523282,

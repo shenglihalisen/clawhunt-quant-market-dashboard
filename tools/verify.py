@@ -367,6 +367,22 @@ def main():
         check("docs: README has a known-limits section", "已知边界" in rd)
         check("markup: <html lang> and viewport meta present", 'lang="zh-CN"' in html and 'name="viewport"' in html)
         check("markup: no inline onclick handlers", "onclick=" not in html)
+        # ---- round-2 interaction & chart-depth assertions ----
+        check("candle chart has legend and high/low annotations",
+              b.ev("document.querySelectorAll('.candle-legend').length") == 1
+              and b.ev("document.querySelectorAll('.hl-mark').length") == 1)
+        check("candles expose data-idx and data-date",
+              b.ev("document.querySelectorAll('.candle[data-idx][data-date]').length") == 60)
+        info = b.ev("window.__app.candleInfo(10)")
+        check("candleInfo(10) shows OHLCV and updates lastCandle",
+              isinstance(info, str) and "开 " in info and "高 " in info and "量 " in info
+              and b.ev("window.__app.lastCandle.idx") == 10, info)
+        clicked = b.ev("(function(){var tr=document.querySelector('#tickerRows tr');var c=tr.getAttribute('data-code');tr.click();return c;})()")
+        check("clicking a table row switches the selected ticker", b.ev("window.__app.state().code") == clicked, clicked)
+        b.ev("window.dispatchEvent(new KeyboardEvent('keydown',{code:'ArrowRight',key:'ArrowRight',bubbles:true}));")
+        check("ArrowRight advances the window 60 -> 120", b.ev("window.__app.state().win") == 120)
+        b.ev("window.dispatchEvent(new KeyboardEvent('keydown',{code:'ArrowLeft',key:'ArrowLeft',bubbles:true}));")
+        check("ArrowLeft returns the window 120 -> 60", b.ev("window.__app.state().win") == 60)
         ok_st = b.ev("(function(){var ws=[30,60,120,250],cs=['ALL','SLK','HYN','YFY','BCZ','QYS','JGS'];for(var i=0;i<ws.length;i++)for(var j=0;j<cs.length;j++){var m=window.__app.metrics(ws[i],cs[j]);if(!isFinite(m.close)||!isFinite(m.vol)||!isFinite(m.mdd)||!isFinite(m.sharpe))return false;}return true;})()")
         check("stability: 28 window x code combos finite", ok_st is True)
     finally:

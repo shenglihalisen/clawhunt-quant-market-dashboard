@@ -119,3 +119,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
 }
+
+.chart-tip { font-size: 11px; color: var(--muted); padding: 6px 12px 10px; border-top: 1px solid var(--grid); font-family: var(--mono); }
+tbody tr[data-code] { cursor: pointer; }
+tbody tr[data-code]:hover { background: rgba(91,140,255,0.08); }

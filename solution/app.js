@@ -128,11 +128,18 @@
       var col = up ? "#ef4b4b" : "#28b47a";
       s += '<line x1="' + x.toFixed(1) + '" y1="' + Y(arr[i].h).toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + Y(arr[i].l).toFixed(1) + '" stroke="' + col + '" stroke-width="1"/>';
       var y1 = Y(Math.max(arr[i].o, arr[i].cl)), y2 = Y(Math.min(arr[i].o, arr[i].cl));
-      s += '<rect class="candle" data-up="' + (up ? "1" : "0") + '" x="' + (x - bw / 2).toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, y2 - y1).toFixed(1) + '" fill="' + col + '"/>';
+      s += '<rect class="candle" data-idx="' + i + '" data-date="' + arr[i].d + '" data-up="' + (up ? "1" : "0") + '" x="' + (x - bw / 2).toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(1, y2 - y1).toFixed(1) + '" fill="' + col + '"/>';
       var vy = top + ih + 84 - (arr[i].v / maxv) * vh;
       s += '<rect class="vol-bar" x="' + (x - bw / 2).toFixed(1) + '" y="' + vy.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + (top + ih + 84 - vy).toFixed(1) + '" fill="' + col + '" opacity="0.55"/>';
     }
+    var hiIdx = 0, loIdx = 0;
+    for (var z = 1; z < n; z++) { if (arr[z].h > arr[hiIdx].h) hiIdx = z; if (arr[z].l < arr[loIdx].l) loIdx = z; }
     s += '<text x="' + l + '" y="' + (top + ih + 18) + '" font-size="11" fill="#8aa0b8">成交量 · MA5 青 / MA20 琥珀 · 红涨绿跌</text>';
+    s += '<g class="candle-legend"><line x1="' + (l + 220) + '" y1="' + (top + ih + 14) + '" x2="' + (l + 240) + '" y2="' + (top + ih + 14) + '" stroke="#3dd6c6" stroke-width="2"/>' +
+         '<text x="' + (l + 246) + '" y="' + (top + ih + 18) + '" font-size="10" fill="#8aa0b8">MA5</text>' +
+         '<line x1="' + (l + 290) + '" y1="' + (top + ih + 14) + '" x2="' + (l + 310) + '" y2="' + (top + ih + 14) + '" stroke="#f0b35a" stroke-width="2"/>' +
+         '<text x="' + (l + 316) + '" y="' + (top + ih + 18) + '" font-size="10" fill="#8aa0b8">MA20</text></g>';
+    s += '<text class="hl-mark" x="' + (l + iw).toFixed(1) + '" y="' + (top - 4) + '" text-anchor="end" font-size="10" fill="#ef4b4b">区间高 ' + arr[hiIdx].h.toFixed(2) + ' · 区间低 ' + arr[loIdx].l.toFixed(2) + '</text>';
     for (var k = 0; k <= 4; k++) {
       var idx = Math.round((n - 1) * k / 4);
       s += '<text x="' + (l + (idx + 0.5) * step).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="10" fill="#8aa0b8">' + arr[idx].d.slice(5) + '</text>';
@@ -269,10 +276,39 @@
   $("selCode").addEventListener("change", function () { setState({ code: this.value }); });
   $("btn-reset").addEventListener("click", function () { setState({ win: 60, code: "ALL" }); $("exportStatus").textContent = ""; });
   $("btn-csv").addEventListener("click", exportCsv);
+  function candleInfo(idx) {
+    var code = S.code === "ALL" ? "SLK" : S.code;
+    var r = sliceOf(code, S.win)[idx];
+    if (!r) return "";
+    var txt = r.d + " · " + code + "  开 " + r.o.toFixed(2) + " / 高 " + r.h.toFixed(2) +
+      " / 低 " + r.l.toFixed(2) + " / 收 " + r.cl.toFixed(2) + " · 量 " + fmt(r.v) +
+      " · 涨跌 " + pct((r.cl / r.o - 1) * 100);
+    $("candleTip").textContent = txt;
+    window.__app.lastCandle = { idx: idx, date: r.d, close: r.cl, volume: r.v };
+    return txt;
+  }
+  $("chart-candle").addEventListener("mousemove", function (e) {
+    var el = e.target.closest(".candle");
+    if (el) candleInfo(parseInt(el.getAttribute("data-idx"), 10));
+  });
+  $("chart-candle").addEventListener("click", function (e) {
+    var el = e.target.closest(".candle");
+    if (el) candleInfo(parseInt(el.getAttribute("data-idx"), 10));
+  });
+  $("tickerRows").addEventListener("click", function (e) {
+    var tr = e.target.closest("tr[data-code]");
+    if (tr) setState({ code: tr.getAttribute("data-code") });
+  });
+  window.addEventListener("keydown", function (e) {
+    if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    var wins = [30, 60, 120, 250], i = wins.indexOf(S.win);
+    if (e.code === "ArrowLeft" && i > 0) setState({ win: wins[i - 1] });
+    if (e.code === "ArrowRight" && i < wins.length - 1) setState({ win: wins[i + 1] });
+  });
   window.__app = {
     DAYS: DAYS, CODES: CODES, state: function () { return { win: S.win, code: S.code }; }, setState: setState,
-    metrics: metrics, stats: stats, sliceOf: sliceOf, ma: ma, exportCsv: exportCsv,
-    lastCsv: "", lastCsvRows: 0, ready: true
+    metrics: metrics, stats: stats, sliceOf: sliceOf, ma: ma, candleInfo: candleInfo, exportCsv: exportCsv,
+    lastCandle: null, lastCsv: "", lastCsvRows: 0, ready: true
   };
   render();
 })();
