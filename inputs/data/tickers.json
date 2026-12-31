@@ -1,0 +1,45 @@
+{
+ "seed": 20261231,
+ "trading_days": 250,
+ "first": "2025-01-02",
+ "last": "2025-12-17",
+ "tickers": {
+  "SLK": {
+   "name": "星澜科技",
+   "sector": "半导体",
+   "start": 48.6,
+   "last": 47.62
+  },
+  "HYN": {
+   "name": "海岳能源",
+   "sector": "新能源",
+   "start": 31.2,
+   "last": 38.37
+  },
+  "YFY": {
+   "name": "云帆医药",
+   "sector": "医药",
+   "start": 62.4,
+   "last": 54.42
+  },
+  "BCZ": {
+   "name": "北辰智造",
+   "sector": "工业",
+   "start": 24.8,
+   "last": 21.31
+  },
+  "QYS": {
+   "name": "清源食品",
+   "sector": "消费",
+   "start": 18.9,
+   "last": 16.33
+  },
+  "JGS": {
+   "name": "极光算力",
+   "sector": "算力",
+   "start": 85.0,
+   "last": 129.86
+  }
+ },
+ "risk_free_rate": 0.02
+}

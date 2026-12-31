@@ -1,0 +1,327 @@
+{
+ "task": "quant-market-dashboard",
+ "checks_total": 62,
+ "passed": 62,
+ "all_passed": true,
+ "checks": [
+  {
+   "name": "file exists: README.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: LICENSE",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: PROVENANCE.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: rubric.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: ACCEPTANCE.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: task/brief.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/design/spec.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/design/reference.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/data/ohlcv.csv",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/data/tickers.json",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/data/data_dictionary.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: inputs/data/data_dictionary.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: solution/README.md",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: solution/index.html",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: solution/styles.css",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: solution/data.js",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: solution/app.js",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: tools/gen_data.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: tools/build_data_js.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: tools/capture_reference.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "file exists: tools/verify.py",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no external http(s) in index.html",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no external http(s) in styles.css",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no external http(s) in app.js",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no external http(s) in data.js",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rubric defines V1-V5 / F1-F6 / Q1-Q6 / negative checks",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "brief covers R1-R10",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "README is bilingual",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "dataset: 6 tickers x 250 trading days",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "page loads with zero console errors",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "title mentions 潮汐量化",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "default state win=60 code=ALL",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "6 KPI cards and 4 charts rendered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "candle chart has 60 candles and MA5/MA20",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "nav chart has 6 ticker lines + benchmark",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "drawdown and 6 change bars rendered",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ticker table has 6 rows sorted by change desc",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "8 states: all KPI and 12-point nav parity vs Python <= 1e-6",
+   "ok": true,
+   "detail": "worst=1.91e-06"
+  },
+  {
+   "name": "win button 120 updates state and candles",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "code selector JGS updates state",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reset returns to 60/ALL",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "CSV export has 6 ticker rows and metrics",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "export status shown",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no console errors after interactions",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "?win=&code=&diag=1 emits parseable diagnostics",
+   "ok": true,
+   "detail": "{\"win\":30,\"code\":\"HYN\",\"close\":38.37,\"change\":-2.6636225266362334,\"vol\":22.96706788487535,\"mdd\":-7.372030369826099,\"shar"
+  },
+  {
+   "name": "edge: invalid URL params fall back to defaults",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "all loaded resources come from 127.0.0.1",
+   "ok": true,
+   "detail": "['http://127.0.0.1:8176/solution/styles.css', 'http://127.0.0.1:8176/solution/data.js', 'http://127.0.0.1:8176/solution/app.js']"
+  },
+  {
+   "name": "deterministic render: two loads share SHA-256",
+   "ok": true,
+   "detail": "('6d6b5c7d12bea2c7', '6d6b5c7d12bea2c7')"
+  },
+  {
+   "name": "reference.png similarity >= 0.99",
+   "ok": true,
+   "detail": "1.0000 px_diff>12=0.000%"
+  },
+  {
+   "name": "768 px viewport has no horizontal overflow",
+   "ok": true,
+   "detail": "(768, 768)"
+  },
+  {
+   "name": "390 px viewport has no horizontal overflow",
+   "ok": true,
+   "detail": "(390, 390)"
+  },
+  {
+   "name": "evidence exists: shot_390.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "evidence exists: shot_768.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "evidence exists: shot_1440.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a11y: CSS defines :focus-visible styles",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a11y: CSS honours prefers-reduced-motion",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a11y: every control stays in the tab order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "docs: README embeds screenshots",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "docs: README has a known-limits section",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "markup: <html lang> and viewport meta present",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "markup: no inline onclick handlers",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "stability: 28 window x code combos finite",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "reference_similarity": 1.0,
+ "determinism_sha256": "6d6b5c7d12bea2c78ff115cacb48ff59ee2273a09dc56f614c64722f0e3ba548",
+ "headline": {
+  "close": 0.8835918356447672,
+  "change": -11.640816435523282,
+  "vol": 11.635832370853786,
+  "mdd": -14.887724797971158,
+  "sharpe": -3.7003946997380717
+ }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>潮汐量化 · 2025 多标的行情走势分析台</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="dot" aria-hidden="true"></span><h1>潮汐量化 <em>多标的行情走势分析台</em></h1></div>
+  <span class="chip">OHLCV · MA5/MA20 · 年化波动 · 最大回撤 · 夏普 · 6 标的 × 250 交易日</span>
+</header>
+
+<section class="filters" aria-label="筛选">
+  <div class="seg" id="winBtns" role="tablist">
+    <button data-win="30">近 30 日</button><button data-win="60" class="active">近 60 日</button>
+    <button data-win="120">近 120 日</button><button data-win="ALL">全部 250 日</button>
+  </div>
+  <label class="sel"><span>标的</span>
+    <select id="selCode">
+      <option value="ALL">等权组合（全部）</option>
+      <option value="SLK">SLK 星澜科技</option><option value="HYN">HYN 海岳能源</option>
+      <option value="YFY">YFY 云帆医药</option><option value="BCZ">BCZ 北辰智造</option>
+      <option value="QYS">QYS 清源食品</option><option value="JGS">JGS 极光算力</option>
+    </select>
+  </label>
+  <span class="period" id="periodLabel">—</span>
+  <span class="spacer"></span>
+  <button id="btn-reset">重置筛选</button>
+  <button id="btn-csv" class="primary">导出当前视图 CSV</button>
+</section>
+
+<section class="kpis" aria-label="关键指标">
+  <div class="card"><span class="k">期末价 / 组合净值</span><span class="v" id="kpi-close">—</span><span class="s">选择标的为收盘价；组合为等权净值</span></div>
+  <div class="card"><span class="k">区间涨跌幅</span><span class="v" id="kpi-change">—</span><span class="s">红涨绿跌 · 相对首日开盘</span></div>
+  <div class="card"><span class="k">年化波动率</span><span class="v" id="kpi-vol">—</span><span class="s">std(日对数收益) × √252</span></div>
+  <div class="card"><span class="k">最大回撤</span><span class="v" id="kpi-mdd">—</span><span class="s">区间峰值到谷值最大跌幅</span></div>
+  <div class="card"><span class="k">累计成交额</span><span class="v" id="kpi-turnover">—</span><span class="s">Σ(close × volume)</span></div>
+  <div class="card"><span class="k">夏普比率</span><span class="v" id="kpi-sharpe">—</span><span class="s">年化收益 − 2% 无风险利率</span></div>
+</section>
+
+<section class="charts">
+  <div class="panel wide">
+    <div class="panel-head"><h2>K 线与成交量</h2><span class="hint" id="candleHint">—</span></div>
+    <div class="chart" id="chart-candle"></div>
+  </div>
+  <div class="panel wide">
+    <div class="panel-head"><h2>归一化净值曲线</h2><span class="hint" id="navHint">—</span></div>
+    <div class="chart" id="chart-nav"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>组合回撤水下</h2><span class="hint" id="ddHint">—</span></div>
+    <div class="chart" id="chart-dd"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>标的涨跌幅</h2><span class="hint" id="chgHint">—</span></div>
+    <div class="chart" id="chart-bars"></div>
+  </div>
+</section>
+
+<section class="panel table-panel">
+  <div class="panel-head"><h2>六标的收益风险表（按涨跌幅降序）</h2><span class="hint">合成脱敏行情 · 非真实证券</span></div>
+  <div class="table-wrap">
+    <table id="tickerTable">
+      <thead><tr><th>#</th><th>标的</th><th>行业</th><th class="num">期末价</th><th class="num">涨跌幅</th><th class="num">年化波动</th><th class="num">最大回撤</th><th class="num">夏普</th></tr></thead>
+      <tbody id="tickerRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>潮汐量化 2025 行情分析台 · 数据为合成示例，非投资建议</span>
+  <span id="exportStatus"></span>
+  <span id="diagFlag"></span>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
